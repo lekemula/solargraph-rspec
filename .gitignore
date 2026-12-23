@@ -16,3 +16,6 @@
 
 vendor
 .solargraph.yml
+
+/gemfiles/default.gemfile
+/gemfiles/default.gemfile.lock
