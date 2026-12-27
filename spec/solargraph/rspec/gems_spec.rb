@@ -3,7 +3,7 @@
 RSpec.describe Solargraph::Rspec::Gems do
   let(:api_map) { Solargraph::ApiMap.new }
   let(:library) { Solargraph::Library.new }
-  let(:filename) { File.expand_path('spec/models/some_namespace/transaction_spec.rb') }
+  let(:filename) { File.expand_path('spec/fixtures/workspace/transaction_spec.rb') }
 
   describe 'rspec' do
     it 'finds definition of DSL methods' do

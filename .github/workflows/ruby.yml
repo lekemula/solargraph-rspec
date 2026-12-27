@@ -18,6 +18,7 @@ permissions:
 env:
   SOLARGRAPH_CACHE: ${{ github.workspace }}/vendor/solargraph/cache
   BUNDLE_PATH: ${{ github.workspace  }}/vendor/bundle
+  SOLARGRAPH_WITH_BUNDLER: "true"
 
 jobs:
   test:
@@ -83,8 +84,7 @@ jobs:
 
       - name: Solargraph generate RSpec gems YARD and RBS pins
         run: |
-          rspec_gems=$(bundle exec appraisal bundle exec ruby -r './lib/solargraph-rspec' -e 'puts Solargraph::Rspec::Gems.gem_names.join(" ")' 2>/dev/null | tail -n1)
-          bundle exec appraisal bundle exec solargraph gems $rspec_gems
+          bundle exec appraisal bundle exec solargraph bundle
 
       - name: Run tests
         run: |

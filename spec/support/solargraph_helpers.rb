@@ -3,7 +3,10 @@
 module SolargraphHelpers
   def load_string(filename, str)
     source = parse_string(filename, str)
-    api_map.map(source) # api_map should be defined in the spec
+    source_map = Solargraph::SourceMap.new(source)
+    workspace = Solargraph::Workspace.new('.')
+    bench = Solargraph::Bench.new(source_maps: [source_map], workspace: workspace)
+    api_map.catalog(bench) # api_map should be defined in the spec
     source
   end
 
